@@ -1,0 +1,52 @@
+<svg viewBox="0 0 1080 861" xmlns="http://www.w3.org/2000/svg" font-family="Arial, 'Malgun Gothic', sans-serif">
+<rect x="0" y="0" width="1080" height="861" fill="#FFFFFF"/>
+<text x="540.0" y="20" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">카카오 로그인 연동 — 인증 프로세스 흐름</text>
+<rect x="40" y="30" width="180" height="54" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+<text x="130" y="54.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#B45309">사용자</text>
+<text x="130" y="70.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#B45309">(브라우저)</text>
+<line x1="130" y1="84" x2="130" y2="801" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="350" y="30" width="180" height="54" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="440" y="54.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1D4ED8">내 서비스</text>
+<text x="440" y="70.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1D4ED8">백엔드</text>
+<line x1="440" y1="84" x2="440" y2="801" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="630" y="30" width="180" height="54" rx="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="720" y="54.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#B91C1C">카카오</text>
+<text x="720" y="70.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#B91C1C">인가서버(AS)</text>
+<line x1="720" y1="84" x2="720" y2="801" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="880" y="30" width="180" height="54" rx="8" fill="#D1FAE5" stroke="#047857" stroke-width="1.5"/>
+<text x="970" y="54.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">카카오</text>
+<text x="970" y="70.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">리소스서버(API)</text>
+<line x1="970" y1="84" x2="970" y2="801" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,3"/>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L8,3 L0,6 Z" fill="#374151"/>
+</marker>
+</defs>
+<text x="285.0" y="129" text-anchor="middle" font-size="11.5" fill="#111827">① 카카오 로그인 버튼 클릭</text>
+<line x1="130" y1="139" x2="440" y2="139" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="425.0" y="178" text-anchor="middle" font-size="11.5" fill="#111827">② GET /oauth/authorize</text>
+<text x="425.0" y="192" text-anchor="middle" font-size="11.5" fill="#111827">(client_id, redirect_uri, response_type=code)</text>
+<line x1="130" y1="201" x2="720" y2="201" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="425.0" y="267" text-anchor="middle" font-size="11.5" fill="#111827">③ 로그인 화면 · 동의 화면 표시</text>
+<line x1="720" y1="277" x2="130" y2="277" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="425.0" y="329" text-anchor="middle" font-size="11.5" fill="#111827">④ 로그인 &amp; 동의 제출</text>
+<line x1="130" y1="339" x2="720" y2="339" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="580.0" y="378" text-anchor="middle" font-size="11.5" fill="#111827">⑤ redirect_uri로 authorization code 전달</text>
+<text x="580.0" y="392" text-anchor="middle" font-size="11.5" fill="#111827">(브라우저 리다이렉트 경유)</text>
+<line x1="720" y1="401" x2="440" y2="401" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="580.0" y="454" text-anchor="middle" font-size="11.5" fill="#111827">⑥ POST /oauth/token</text>
+<text x="580.0" y="468" text-anchor="middle" font-size="11.5" fill="#111827">(code, client_id, client_secret, redirect_uri)</text>
+<line x1="440" y1="477" x2="720" y2="477" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="580.0" y="543" text-anchor="middle" font-size="11.5" fill="#111827">⑦ access_token · refresh_token · id_token 응답</text>
+<line x1="720" y1="553" x2="440" y2="553" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="705.0" y="592" text-anchor="middle" font-size="11.5" fill="#111827">⑧ GET /v2/user/me</text>
+<text x="705.0" y="606" text-anchor="middle" font-size="11.5" fill="#111827">(Authorization: Bearer access_token)</text>
+<line x1="440" y1="615" x2="970" y2="615" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="705.0" y="681" text-anchor="middle" font-size="11.5" fill="#111827">⑨ 사용자 정보 응답 (카카오 고유 ID 등)</text>
+<line x1="970" y1="691" x2="440" y2="691" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 440 727 C 530 727, 530 761, 440 761" fill="none" stroke="#1D4ED8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="538" y="741" font-size="11.5" fill="#111827">⑩ DB 조회/매핑</text>
+<text x="538" y="755" font-size="11.5" fill="#111827">(신규가입 또는 로그인) + 자체 JWT 생성</text>
+<text x="285.0" y="819" text-anchor="middle" font-size="11.5" fill="#111827">⑪ 자체 JWT 응답</text>
+<line x1="440" y1="829" x2="130" y2="829" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>
